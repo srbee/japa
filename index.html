@@ -59,7 +59,7 @@ main>#wrap{flex:1;min-height:140px;container-type:size;display:flex;align-items:
 #help-modal[hidden]{display:none}
 .help-card{position:relative;max-width:380px;width:100%;padding:20px 18px 16px;border-radius:22px;background:linear-gradient(155deg,#3e1460,#1d0b3b 65%,#31104d);border:1.5px solid rgba(255,176,0,.85);box-shadow:0 12px 36px rgba(0,0,0,.55),0 0 22px rgba(255,176,0,.22),inset 0 0 16px rgba(255,122,0,.16);text-align:center}
 .help-card::before{content:'';position:absolute;inset:4px;border-radius:18px;border:1px solid rgba(255,226,154,.2);pointer-events:none}
-.help-title{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#ffe29a;margin-bottom:10px}
+.help-title{font-size:16px;font-weight:700;color:#ffe29a;margin-bottom:10px}
 .help-text{font-size:clamp(17px,4.5vw,20px);line-height:1.65;color:var(--fg);margin-bottom:10px}
 .help-text p+p{margin-top:8px}
 #help-note{min-height:1.2em;font-size:12px;color:var(--teal);opacity:.9;margin-bottom:12px}
@@ -70,7 +70,7 @@ main>#wrap{flex:1;min-height:140px;container-type:size;display:flex;align-items:
 </head>
 <body>
 <main>
-<div id="topbar"><div id="name">श्री राम जय राम जय जय राम</div><button id="help" type="button">How to Use</button></div>
+<div id="topbar"><div id="name">श्री राम जय राम जय जय राम</div><button id="help" type="button" lang="mr">सूचना</button></div>
 <div id="mala-shrine" aria-live="polite" aria-label="Total malas completed">
   <svg class="lotus-icon" viewBox="0 0 48 48" aria-hidden="true">
     <defs><radialGradient id="lg" cx="50%" cy="60%" r="55%"><stop offset="0%" stop-color="#fff4c2"/><stop offset="65%" stop-color="#ffb000"/><stop offset="100%" stop-color="#d95b00"/></radialGradient></defs>
@@ -97,7 +97,7 @@ main>#wrap{flex:1;min-height:140px;container-type:size;display:flex;align-items:
 </main>
 <div id="help-modal" role="dialog" aria-modal="true" aria-labelledby="help-title" hidden>
   <div class="help-card">
-    <div id="help-title" class="help-title">How to Use</div>
+    <div id="help-title" class="help-title" lang="mr">सूचना</div>
     <div class="help-text" lang="mr">
       <p>जप करण्यासाठी रामपंचायतन च्या चित्राला हलकेच स्पर्श करा. एक स्पर्श म्हणजे जपमाळेतील एक मणी.</p>
       <p>एक माळ झाल्यानंतर स्टार्ट अगेन बटन दाबा</p>
