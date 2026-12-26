@@ -45,15 +45,16 @@ input[type=number]{width:90px}
 @keyframes numPop{0%{transform:scale(1)}40%{transform:scale(1.22)}100%{transform:scale(1)}}
 .pulse{animation:malaGlow 1.2s ease-out}
 .pulse #mala-count{animation:numPop .85s ease-out}
-html,body{height:100%;overflow:hidden}
+html,body{height:100%;height:100dvh;overflow-x:hidden;overflow-y:auto}
 body{min-height:0}
-main{height:100%;padding:8px;gap:5px}
+main{height:100%;min-height:0;padding:8px;gap:5px}
 main>*{flex:none}
-main>#wrap{flex:1;min-height:0;container-type:size;display:flex;align-items:center;justify-content:center}
+main>#wrap{flex:1;min-height:140px;container-type:size;display:flex;align-items:center;justify-content:center}
 #pad{width:min(100cqw,100cqh);height:min(100cqw,100cqh);flex:none}
-#name{font-size:clamp(16px,3vh,22px)}
+#topbar{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;width:100%}
+#name{font-size:clamp(15px,4vw,20px);line-height:1.2}
 #msg{font-size:13px}
-#help{border-color:var(--gold);color:#ffe29a}
+#help{background:linear-gradient(135deg,#5a1c7d,#3b115c);border:1.5px solid var(--gold);color:#ffe7a8;font-size:12px;padding:4px 11px;border-radius:16px;white-space:nowrap;box-shadow:0 0 10px rgba(255,176,0,.3)}
 #help-modal{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(12,4,28,.78);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
 #help-modal[hidden]{display:none}
 .help-card{position:relative;max-width:380px;width:100%;padding:20px 18px 16px;border-radius:22px;background:linear-gradient(155deg,#3e1460,#1d0b3b 65%,#31104d);border:1.5px solid rgba(255,176,0,.85);box-shadow:0 12px 36px rgba(0,0,0,.55),0 0 22px rgba(255,176,0,.22),inset 0 0 16px rgba(255,122,0,.16);text-align:center}
@@ -69,7 +70,7 @@ main>#wrap{flex:1;min-height:0;container-type:size;display:flex;align-items:cent
 </head>
 <body>
 <main>
-<div id="name">श्री राम जय राम जय जय राम</div>
+<div id="topbar"><div id="name">श्री राम जय राम जय जय राम</div><button id="help" type="button">How to Use</button></div>
 <div id="mala-shrine" aria-live="polite" aria-label="Total malas completed">
   <svg class="lotus-icon" viewBox="0 0 48 48" aria-hidden="true">
     <defs><radialGradient id="lg" cx="50%" cy="60%" r="55%"><stop offset="0%" stop-color="#fff4c2"/><stop offset="65%" stop-color="#ffb000"/><stop offset="100%" stop-color="#d95b00"/></radialGradient></defs>
@@ -91,7 +92,6 @@ main>#wrap{flex:1;min-height:0;container-type:size;display:flex;align-items:cent
 <div class="row">
 <select id="mode" aria-label="Goal type"><option value="count">Goal in touches</option><option value="time">Goal in minutes</option></select>
 <input type="number" id="goal" min="1" value="108" aria-label="Goal">
-<button id="help" type="button">How to Use</button>
 </div>
 <div class="row"><button id="undo">Undo one</button><button id="reset">Start again</button><button id="sound">Sound: On</button></div>
 </main>
