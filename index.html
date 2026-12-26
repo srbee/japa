@@ -53,6 +53,18 @@ main>#wrap{flex:1;min-height:0;container-type:size;display:flex;align-items:cent
 #pad{width:min(100cqw,100cqh);height:min(100cqw,100cqh);flex:none}
 #name{font-size:clamp(16px,3vh,22px)}
 #msg{font-size:13px}
+#help{border-color:var(--gold);color:#ffe29a}
+#help-modal{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(12,4,28,.78);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+#help-modal[hidden]{display:none}
+.help-card{position:relative;max-width:380px;width:100%;padding:20px 18px 16px;border-radius:22px;background:linear-gradient(155deg,#3e1460,#1d0b3b 65%,#31104d);border:1.5px solid rgba(255,176,0,.85);box-shadow:0 12px 36px rgba(0,0,0,.55),0 0 22px rgba(255,176,0,.22),inset 0 0 16px rgba(255,122,0,.16);text-align:center}
+.help-card::before{content:'';position:absolute;inset:4px;border-radius:18px;border:1px solid rgba(255,226,154,.2);pointer-events:none}
+.help-title{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#ffe29a;margin-bottom:10px}
+.help-text{font-size:clamp(17px,4.5vw,20px);line-height:1.65;color:var(--fg);margin-bottom:10px}
+.help-text p+p{margin-top:8px}
+#help-note{min-height:1.2em;font-size:12px;color:var(--teal);opacity:.9;margin-bottom:12px}
+.help-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.help-actions button{font-size:14px;padding:7px 14px}
+#help-close{border-color:var(--gold);background:#42186e}
 </style>
 </head>
 <body>
@@ -79,9 +91,24 @@ main>#wrap{flex:1;min-height:0;container-type:size;display:flex;align-items:cent
 <div class="row">
 <select id="mode" aria-label="Goal type"><option value="count">Goal in touches</option><option value="time">Goal in minutes</option></select>
 <input type="number" id="goal" min="1" value="108" aria-label="Goal">
+<button id="help" type="button">How to Use</button>
 </div>
 <div class="row"><button id="undo">Undo one</button><button id="reset">Start again</button><button id="sound">Sound: On</button></div>
 </main>
+<div id="help-modal" role="dialog" aria-modal="true" aria-labelledby="help-title" hidden>
+  <div class="help-card">
+    <div id="help-title" class="help-title">How to Use</div>
+    <div class="help-text" lang="mr">
+      <p>जप करण्यासाठी रामपंचायतन च्या चित्राला हलकेच स्पर्श करा. एक स्पर्श म्हणजे जपमाळेतील एक मणी.</p>
+      <p>एक माळ झाल्यानंतर स्टार्ट अगेन बटन दाबा</p>
+    </div>
+    <div id="help-note" aria-live="polite"></div>
+    <div class="help-actions">
+      <button id="help-speak" type="button">Listen again</button>
+      <button id="help-close" type="button">Close</button>
+    </div>
+  </div>
+</div>
 <script>
 const $=id=>document.getElementById(id);
 let soundOn=true,n=0,malas=0,start=0,done=false,ac,lock,resetMalasTimer=null;
@@ -162,7 +189,34 @@ function reset(){
   draw();
 }
 
-document.addEventListener('click',e=>{if(e.target.closest('#pad')||!e.target.closest('button,select,input,label'))tap()});
+const HELP_TEXT='जप करण्यासाठी रामपंचायतन च्या चित्राला हलकेच स्पर्श करा. एक स्पर्श म्हणजे जपमाळेतील एक मणी. एक माळ झाल्यानंतर स्टार्ट अगेन बटन दाबा';
+function speakHelp(){
+  const note=$('help-note');
+  if(!('speechSynthesis' in window)){note.textContent='Voice readout is not supported in this browser.';return}
+  try{
+    window.speechSynthesis.cancel();
+    const u=new SpeechSynthesisUtterance(HELP_TEXT);
+    u.lang='mr-IN';u.rate=.92;
+    const vs=window.speechSynthesis.getVoices()||[];
+    const v=vs.find(x=>/^mr([-_]|$)/i.test(x.lang))||vs.find(x=>/^hi([-_]|$)/i.test(x.lang));
+    if(v){u.voice=v;u.lang=v.lang}
+    note.textContent=v&&!/^mr/i.test(v.lang)?'Playing with Hindi voice (no Marathi voice installed).':'';
+    u.onerror=()=>{note.textContent='Could not play voice readout on this device.'};
+    window.speechSynthesis.speak(u);
+  }catch(e){note.textContent='Could not play voice readout on this device.'}
+}
+function openHelp(){$('help-modal').hidden=false;speakHelp()}
+function closeHelp(){
+  $('help-modal').hidden=true;
+  if('speechSynthesis' in window){try{window.speechSynthesis.cancel()}catch(e){}}
+}
+
+document.addEventListener('click',e=>{if(!$('help-modal').hidden)return;if(e.target.closest('#pad')||!e.target.closest('button,select,input,label,#help-modal'))tap()});
+$('help').onclick=openHelp;
+$('help-speak').onclick=speakHelp;
+$('help-close').onclick=closeHelp;
+$('help-modal').onclick=e=>{if(e.target===$('help-modal'))closeHelp()};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('help-modal').hidden)closeHelp()});
 $('undo').onclick=()=>{if(n&&!done){if(n%108===0&&malas>0){malas--;saveMalas();$('msg').textContent=''}n--;draw()}};
 $('reset').onclick=reset;
 $('reset-malas').onclick=()=>{
